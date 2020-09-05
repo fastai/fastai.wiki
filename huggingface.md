@@ -54,13 +54,16 @@ See section 2.2 in the BART paper and section 3.14 in the T5 paper for visuals a
 ***
 
 ### 5. Integration with huggingface `nlp` library (useful for any NLU task, not just transformers)
-TBD
+[Richard Wang](https://twitter.com/_RichardWang_) created a library [hugdatafast](https://github.com/richarddwang/hugdatafast) to make fastai users able to get `Dataloaders` from `huggingface/nlp`, and be able to `show_batch` and `show_results`. There're still some room for improvement.
+- `huggingface/nlp` is gonna increase its support for multi-modal dataset, but `hugdatafast` only supports text dataset.
+- `hugdatafast` currently doesn't cover the metrics part of huggingface/nlp`.
 
 ## Relevant Forum Threads
 - https://forums.fast.ai/t/fasthugs-fastai-v2-and-huggingface-transformers/63681
 - https://forums.fast.ai/t/update-to-blurr-library-huggingface-fastai-integration-for-developers/70619
 - https://forums.fast.ai/t/pretrain-finetune-mlm-6-reproduce-glue-finetuning-results/72875
 - https://forums.fast.ai/t/speedtest-huggingface-nlp-datasets-lib-vs-fastai-textdataloaders/75291
+- https://forums.fast.ai/t/hugdatafast-hugginface-nlp-fastai/78142/4
 
 ## Relevant Projects
 - blurr (https://ohmeow.github.io/blurr/)
