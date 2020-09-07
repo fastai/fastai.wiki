@@ -35,9 +35,9 @@ inp_sz = _print_shapes(apply(lambda x:x.shape, xb[0]['input_ids']), bs)
 
 ### 3. Support for Masked Language Modeling (MLM)
 
-There is no support for MLM in fastai currently; the only support is for causal LM used by ULMFit and transform models like GPT-2.  As most transformer models utilized a MLM pre-training objective, it would be nice to have support for doing this in fastai so that where possible, folks may fine-tune those LMs in a fashion similar to what you can do in fastai with ULMFit.  This may be prohibitive in certain transformers where the size of models are just too big.
+There is no built-in support for MLM in fastai currently; the only support is for causal LM used by ULMFit and transform models like GPT-2.  As most transformer models utilized a MLM pre-training objective, it would be nice to have support for doing this in fastai so that where possible, folks may fine-tune those LMs in a fashion similar to what you can do in fastai with ULMFit.  This may be prohibitive in certain transformers where the size of models are just too big.
 
-
+You can also take a look at [richarddwang/electra_pytorch](https://github.com/richarddwang/electra_pytorch), it implements masking mechanism as a `Callback` with `before_batch` method (dynamic masking as described in RoBerta).
 ***
 
 ### 4. Support for the various MLM denoising objectives
@@ -64,9 +64,12 @@ See section 2.2 in the BART paper and section 3.14 in the T5 paper for visuals a
 - https://forums.fast.ai/t/pretrain-finetune-mlm-6-reproduce-glue-finetuning-results/72875
 - https://forums.fast.ai/t/speedtest-huggingface-nlp-datasets-lib-vs-fastai-textdataloaders/75291
 - https://forums.fast.ai/t/hugdatafast-hugginface-nlp-fastai/78142/4
+- https://forums.fast.ai/t/electra-training-reimplementation-and-discussion/78280
 
 ## Relevant Projects
 - blurr (https://ohmeow.github.io/blurr/)
 - fasthugs (https://github.com/morganmcg1/fasthugs)
 - fasthugs MLM specific notebook (https://github.com/morganmcg1/fasthugs/blob/master/fasthugs_language_model.ipynb)
 - fastai causal LM tutorial (https://dev.fast.ai/tutorial.transformers)
+- hugdatafast (https://github.com/richarddwang/hugdatafast)
+- electra_pytorch (https://github.com/richarddwang/electra_pytorch)
